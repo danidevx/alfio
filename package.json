@@ -1,0 +1,12 @@
+{
+  "name": "bambu-venezuela-web",
+  "version": "1.0.0",
+  "description": "Plataforma Web y Sistema de Gestión de Contenidos — Bambú Venezuela",
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/server.js",
+    "dev": "bun --watch src/server.js",
+    "db:init": "bun run scripts/init-db.js",
+    "test:redes": "bun tests/aprobadores.cjs"
+  }
+}
