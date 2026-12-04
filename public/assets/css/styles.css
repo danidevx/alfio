@@ -192,35 +192,41 @@ button {
 }
 
 /* ==========================================================================
-   TICKER SUPERIOR ("PALABRA DE VIDA") (RF-02, QA-UI-02)
+   TICKER SUPERIOR ("PALABRA DE VIDA") DENTRO DEL CARRUSEL (RF-02, PATRÓN 1.0)
    ========================================================================== */
 .ticker-bar {
-  background-color: var(--ticker-bg);
-  color: #ffffff;
-  padding: 8px 0;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 12;
+  background: linear-gradient(90deg, rgba(138, 118, 55, 0.94) 0%, rgba(131, 110, 51, 0.94) 100%);
+  backdrop-filter: blur(4px);
+  color: #fffde4;
+  padding: 7px 14px;
+  border-bottom: 1px solid rgba(255, 253, 228, 0.22);
 }
 
 .ticker-shell {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .ticker-arrow {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.9rem;
+  color: rgba(255, 253, 228, 0.85);
+  font-size: 0.85rem;
   user-select: none;
   flex-shrink: 0;
 }
 
 .ticker-badge {
-  background-color: var(--olive);
-  color: #ffffff;
-  font-size: 0.74rem;
+  background-color: #554307;
+  color: #fffde4;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  padding: 5px 14px;
+  padding: 4px 14px;
   border-radius: var(--radius-pill);
   text-transform: uppercase;
   white-space: nowrap;
@@ -246,11 +252,11 @@ button {
 
 .ticker-item {
   white-space: nowrap;
-  font-size: 0.86rem;
-  font-weight: 500;
+  font-size: 0.82rem;
+  font-weight: 600;
   letter-spacing: 0.03em;
   padding-right: 64px;
-  color: #f4f6ea;
+  color: #fffde4;
 }
 
 @keyframes ticker-marquee {
@@ -308,14 +314,14 @@ button {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg,
-      rgba(16, 48, 19, 0.55) 0%,
-      rgba(16, 48, 19, 0.72) 100%);
+      rgba(16, 48, 19, 0.4) 0%,
+      rgba(16, 48, 19, 0.6) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 24px 68px;
+  padding: 52px 68px 24px;
   color: #ffffff;
 }
 
@@ -1748,7 +1754,7 @@ textarea.form-control {
   }
 
   .hero-overlay {
-    padding: 20px 52px;
+    padding: 54px 52px 20px;
   }
 
   .social-feed-grid,
