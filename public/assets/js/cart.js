@@ -114,7 +114,11 @@ function mountCartDrawer() {
   drawer.innerHTML = `
     <div class="cart-drawer-header">
       <h2>Tu Carrito</h2>
-      <button type="button" id="cart-close-btn" class="modal-close-btn" aria-label="Cerrar carrito">&times;</button>
+      <button type="button" id="cart-close-btn" class="modal-close-btn" aria-label="Cerrar carrito">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
     </div>
     <div id="cart-items-list" class="cart-items-list"></div>
     <div class="cart-drawer-summary">

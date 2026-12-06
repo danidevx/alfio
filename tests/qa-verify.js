@@ -49,7 +49,7 @@ try {
     "/assets/js/contacto.js",
     "/assets/js/admin.js",
     "/assets/img/logo.jpeg",
-    "/assets/docs/planta-facil-bambu.pdf",
+    "/assets/docs/planta-facil-bambu-2022.docx",
   ];
 
   for (const p of staticPaths) {

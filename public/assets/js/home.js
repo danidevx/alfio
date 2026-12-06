@@ -5,7 +5,7 @@
  * - Máquina de estados bidireccional entre Hero Carousel, Submenú Central y Grilla
  * - Modal de Detalle de Producto (Patrón 1.1) conectado al Carrito
  */
-import { CATEGORIES, FALLBACK_NOTICIAS, FALLBACK_TICKER } from "./data.js";
+import { CATEGORIES, FALLBACK_NOTICIAS, FALLBACK_TICKER, SOCIAL_REELS } from "./data.js";
 import { addToCart, openCartDrawer } from "./cart.js";
 
 function escapeHtml(str) {
@@ -137,11 +137,11 @@ function renderCatalogGrid() {
 
   const category = CATEGORIES[state.activeCategoryIndex];
   const isWorkshop = category.id === "talleres";
-  const isCartCategory = category.buttonType === "cart";
+  const isClickableCard = true;
 
   gridEl.innerHTML = category.items
     .map((item) => {
-      const btnClass = item.buttonVariant === "olive" ? "btn-pill-olive" : "btn-pill-green";
+      const btnClass = "btn-pill-green";
       const priceHtml =
         typeof item.price === "number"
           ? `<span class="catalog-price">$${item.price.toFixed(2)}</span>`
@@ -149,7 +149,7 @@ function renderCatalogGrid() {
       const footerClass = priceHtml ? "catalog-card-footer" : "catalog-card-footer end-only";
 
       return `
-        <article class="catalog-card ${isWorkshop ? "is-workshop" : ""} ${isCartCategory ? "is-clickable" : ""}" data-item-id="${escapeHtml(item.id)}">
+        <article class="catalog-card ${isWorkshop ? "is-workshop" : ""} ${isClickableCard ? "is-clickable" : ""}" data-item-id="${escapeHtml(item.id)}">
           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="catalog-card-img" />
           <h3 class="catalog-card-title">${escapeHtml(item.title)}</h3>
           <p class="catalog-card-desc">${escapeHtml(item.description)}</p>
@@ -182,29 +182,51 @@ function setActiveCategory(newIndex) {
   renderCatalogGrid();
 }
 
-function openProductModal(product) {
-  state.modalProduct = product;
+function openDetailModal(item, isProject = false) {
+  state.modalProduct = item;
   state.modalGalleryIndex = 0;
   state.modalQty = 1;
 
   const modalBackdrop = document.getElementById("product-modal-backdrop");
   if (!modalBackdrop) return;
 
-  document.getElementById("modal-top-title").textContent = product.title;
-  document.getElementById("modal-detail-title").textContent = product.title;
-  document.getElementById("modal-detail-price").textContent = `$${Number(product.price).toFixed(2)}`;
-  document.getElementById("modal-detail-desc").textContent = product.description;
+  const priceEl = document.getElementById("modal-detail-price");
+  const stepperEl = modalBackdrop.querySelector(".qty-stepper");
+  const addBtnEl = document.getElementById("modal-add-cart-btn");
 
-  const specs = product.specs || {
-    altura: "Consultar disponibilidad",
-    maceta: "Empaque estándar Bambú Venezuela",
-    origen: "Vivero Bambú Venezuela",
-  };
-  document.getElementById("modal-specs-list").innerHTML = `
-    <li><strong>Altura aproximada:</strong> ${escapeHtml(specs.altura)}</li>
-    <li><strong>Presentación / Maceta:</strong> ${escapeHtml(specs.maceta)}</li>
-    <li><strong>Origen:</strong> ${escapeHtml(specs.origen)}</li>
-  `;
+  document.getElementById("modal-top-title").textContent = item.title;
+  document.getElementById("modal-detail-title").textContent = item.title;
+  document.getElementById("modal-detail-desc").textContent =
+    (isProject && item.extendedDescription) ? item.extendedDescription : item.description;
+
+  if (isProject) {
+    if (priceEl) priceEl.style.display = "none";
+    if (stepperEl) stepperEl.style.display = "none";
+    if (addBtnEl) addBtnEl.style.display = "none";
+
+    const specsList = item.specsList || [];
+    document.getElementById("modal-specs-list").innerHTML = specsList
+      .map((s) => `<li><strong>${escapeHtml(s.label)}:</strong> ${escapeHtml(s.value)}</li>`)
+      .join("");
+  } else {
+    if (priceEl) {
+      priceEl.style.display = "";
+      priceEl.textContent = `$${Number(item.price).toFixed(2)}`;
+    }
+    if (stepperEl) stepperEl.style.display = "";
+    if (addBtnEl) addBtnEl.style.display = "";
+
+    const specs = item.specs || {
+      altura: "Consultar disponibilidad",
+      maceta: "Empaque estándar Bambú Venezuela",
+      origen: "Vivero Bambú Venezuela",
+    };
+    document.getElementById("modal-specs-list").innerHTML = `
+      <li><strong>Altura aproximada:</strong> ${escapeHtml(specs.altura)}</li>
+      <li><strong>Presentación / Maceta:</strong> ${escapeHtml(specs.maceta)}</li>
+      <li><strong>Origen:</strong> ${escapeHtml(specs.origen)}</li>
+    `;
+  }
 
   document.getElementById("modal-qty-val").textContent = "1";
   renderModalGallery();
@@ -268,19 +290,16 @@ function bindEvents() {
       e.stopPropagation();
       const action = btn.dataset.action;
       if (action === "cart") {
-        // Si está en Venta de plantas, abrir modal o agregar directo al pulsar botón
         addToCart(item, 1);
         openCartDrawer();
       } else {
-        window.location.href = `/contacto.html?asunto=${encodeURIComponent(`Solicitud de información: ${item.title}`)}`;
+        openDetailModal(item, true);
       }
       return;
     }
 
-    // Clic sobre la tarjeta de producto abre el modal de detalle (Patrón 1.1)
-    if (category.buttonType === "cart") {
-      openProductModal(item);
-    }
+    // Clic sobre la tarjeta abre el modal de detalle (con carrito solo para productos)
+    openDetailModal(item, category.buttonType !== "cart");
   });
 
   // Controles del Modal de Producto
@@ -322,8 +341,49 @@ function bindEvents() {
   });
 }
 
+function renderSocialReels() {
+  const gridEl = document.getElementById("social-feed-grid");
+  if (!gridEl) return;
+
+  gridEl.innerHTML = SOCIAL_REELS.map((reel) => {
+    // Repetir el primer post al final para giro infinito hacia arriba sin saltos
+    const frames = [...reel.posts, reel.posts[0]];
+    const itemsHtml = frames
+      .map(
+        (post, idx) => `
+          <div class="social-post-item" ${idx === frames.length - 1 ? 'aria-hidden="true"' : ""}>
+            <div class="social-card-head">
+              <img src="/assets/img/logo.jpeg" alt="Bambú Venezuela" class="social-avatar" />
+              <div class="social-meta">
+                <div class="social-author">${escapeHtml(reel.author)}</div>
+                <div class="social-handle">${escapeHtml(reel.handle)}</div>
+              </div>
+              <i class="${escapeHtml(reel.iconClass)} social-network-icon"></i>
+            </div>
+            <p class="social-copy">${escapeHtml(post.copy)}</p>
+            <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.alt)}" class="social-photo" />
+            <div class="social-card-foot">
+              <span class="social-actions-left">${post.footLeft}</span>
+              ${post.footRight}
+            </div>
+          </div>
+        `
+      )
+      .join("");
+
+    return `
+      <a href="${escapeHtml(reel.href)}" target="_blank" rel="noopener noreferrer" class="social-card ${escapeHtml(reel.reelClass)}">
+        <div class="social-reel-track">
+          ${itemsHtml}
+        </div>
+      </a>
+    `;
+  }).join("");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   state.activeCategoryIndex = resolveInitialCategory();
+  renderSocialReels();
   renderHeroAndTabs();
   renderCatalogGrid();
   bindEvents();

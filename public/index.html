@@ -81,82 +81,10 @@
       </div>
     </section>
 
-    <!-- Feed Social Embebido (3 Tarjetas) -->
+    <!-- Feed Social Embebido (3 Casillas con Rodillo Vertical tipo Tragamonedas) -->
     <section class="social-feed-section" aria-label="Publicaciones sociales de Bambú Venezuela">
       <div class="container">
-        <div class="social-feed-grid">
-          <!-- Instagram -->
-          <a href="https://www.instagram.com/bambuvzla?cplk=MTdhb2piY2wxcmZ6" target="_blank" rel="noopener noreferrer"
-            class="social-card">
-            <div class="social-card-head">
-              <img src="/assets/img/logo.jpeg" alt="Bambú Venezuela" class="social-avatar" />
-              <div class="social-meta">
-                <div class="social-author">bambuvzla</div>
-                <div class="social-handle">Bambú Venezuela</div>
-              </div>
-              <i class="fab fa-instagram social-network-icon"></i>
-            </div>
-            <p class="social-copy">Conoce nuestras variedades de bambú en vivero listas para siembra y paisajismo
-              sostenible.</p>
-            <img src="/assets/img/social/social-ig.jpg" alt="Publicación de Instagram Bambú Venezuela"
-              class="social-photo" />
-            <div class="social-card-foot">
-              <span class="social-actions-left">
-                <span><i class="fas fa-heart social-heart"></i> 26 me gusta</span>
-                <span><i class="far fa-comment"></i></span>
-                <span><i class="far fa-paper-plane"></i></span>
-              </span>
-              <span><i class="far fa-bookmark"></i></span>
-            </div>
-          </a>
-
-          <!-- Facebook -->
-          <a href="https://www.facebook.com/share/1CDtLgJuPf/" target="_blank" rel="noopener noreferrer"
-            class="social-card">
-            <div class="social-card-head">
-              <img src="/assets/img/logo.jpeg" alt="Bambú Venezuela" class="social-avatar" />
-              <div class="social-meta">
-                <div class="social-author">Bambú Venezuela</div>
-                <div class="social-handle">Publicación destacada</div>
-              </div>
-              <i class="fab fa-facebook social-network-icon"></i>
-            </div>
-            <p class="social-copy">¡Nuevas variedades y plántulas de bambú disponibles! Ven o contáctanos y haz tu
-              pedido directo.</p>
-            <img src="/assets/img/social/social-fb.jpg" alt="Publicación de Facebook Bambú Venezuela"
-              class="social-photo" />
-            <div class="social-card-foot">
-              <span class="social-actions-left">
-                <span><i class="fas fa-thumbs-up" style="color:var(--green-primary);"></i> 50</span>
-                <span><i class="far fa-comment"></i> 4 comentarios</span>
-              </span>
-              <span>Compartir</span>
-            </div>
-          </a>
-
-          <!-- X (Twitter) -->
-          <a href="https://x.com/BambuVzla" target="_blank" rel="noopener noreferrer" class="social-card">
-            <div class="social-card-head">
-              <img src="/assets/img/logo.jpeg" alt="Bambú Venezuela" class="social-avatar" />
-              <div class="social-meta">
-                <div class="social-author">Bambú Venezuela</div>
-                <div class="social-handle">@BambuVzla</div>
-              </div>
-              <i class="fab fa-x-twitter social-network-icon"></i>
-            </div>
-            <p class="social-copy">Hoy preparamos un nuevo lote de Bambú Guadua para nuestros clientes, listos para
-              plantar. #Bambú #BambúVenezuela</p>
-            <img src="/assets/img/social/social-x.jpg" alt="Publicación de X Bambú Venezuela" class="social-photo" />
-            <div class="social-card-foot">
-              <span class="social-actions-left">
-                <span><i class="far fa-comment"></i></span>
-                <span><i class="fas fa-retweet"></i> 1</span>
-                <span><i class="fas fa-heart social-heart"></i> 3</span>
-              </span>
-              <span><i class="fas fa-chart-bar"></i> 565</span>
-            </div>
-          </a>
-        </div>
+        <div id="social-feed-grid" class="social-feed-grid"></div>
       </div>
     </section>
 
@@ -185,9 +113,9 @@
             <strong>"Planta Fácil Bambú"</strong> es una propuesta de negocios dirigida a productores y propietarios de
             tierra que deseen diversificar su producción
           </p>
-          <a href="/assets/docs/planta-facil-bambu.pdf" download="Planta-Facil-Bambu-Venezuela.pdf"
+          <a href="/assets/docs/planta-facil-bambu-2022.docx" download="Planta Fácil Bambú 2022.docx"
             class="btn-pill-green">
-            <i class="fas fa-file-pdf"></i>
+            <i class="fas fa-file-word"></i>
             <span>Descargar el documento</span>
           </a>
         </div>
@@ -208,7 +136,11 @@
     <div class="product-modal">
       <div class="modal-header-row">
         <h2 id="modal-top-title">Detalle del producto</h2>
-        <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Cerrar modal">&times;</button>
+        <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Cerrar modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
       </div>
       <div class="modal-body-grid">
         <div class="modal-gallery">
